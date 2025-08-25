@@ -41,7 +41,6 @@ static void append_bits(uint8_t* data_out, size_t* pos_in_bit_in_out, int32_t da
 int xpriv(uint8_t *privkey, uint8_t *chaincode, uint32_t birthday, uint32_t gap_limit_multiplier, uint8_t script_type) {
     char hrp[32] = "xp";
     uint8_t data_in[128] = {};
-    size_t data_in_len = 128;
     size_t pos = 0;
     append_bits(data_in, &pos, 0, 1);
     append_bits(data_in, &pos, birthday, 15);
@@ -94,7 +93,6 @@ int xpriv(uint8_t *privkey, uint8_t *chaincode, uint32_t birthday, uint32_t gap_
 int wif(uint8_t *privkey, uint32_t birthday, uint8_t script_type) {
     char hrp[32] = "pk";
     uint8_t data_in[128] = {};
-    size_t data_in_len = 128;
     size_t pos = 0;
     append_bits(data_in, &pos, 0, 1);
     append_bits(data_in, &pos, birthday, 15);
