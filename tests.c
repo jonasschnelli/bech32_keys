@@ -27,9 +27,9 @@ static int convert_bits(uint8_t* out, size_t* outlen, int outbits, const uint8_t
     return 1;
 }
 
-static void append_bits(uint8_t* data_out, size_t* pos_in_bit_in_out, int32_t data_in, int in_bits) {
+static void append_bits(uint8_t* data_out, size_t* pos_in_bit_in_out, int32_t data_in, unsigned int in_bits) {
     uint32_t mask = (((uint32_t)1) << in_bits) - 1;
-    int in_pos = 0;
+    unsigned int in_pos = 0;
     while (in_pos < in_bits) {
         data_out[*pos_in_bit_in_out / 8] |= ((data_in & mask) >> in_pos << (*pos_in_bit_in_out % 8)); 
         int written = (in_bits - in_pos) > (8-(*pos_in_bit_in_out % 8)) ? (8-(*pos_in_bit_in_out % 8)) : (in_bits - in_pos);
